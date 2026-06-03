@@ -85,7 +85,9 @@
       --border2:  #3A3A3A;
       --orange:   #E07B20;
       --orange2:  #F08C30;
-      --navy:     #0E1E3E;
+      --navy:     #0B1730;
+      --navy2:    #1e3860;
+      --lavender: #C0CCEC;
       --steel:    #8A8A8A;
       --muted:    #5A5A5A;
       --text:     #D8D8D8;
@@ -105,7 +107,15 @@
     /* ── Nav ── */
     .site-nav {
       background: var(--dark);
-      border-bottom: 2px solid var(--orange);
+      border-bottom: none;
+      position: relative;
+    }
+    .site-nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy2) 30%, var(--orange) 70%, var(--orange2) 100%);
     }
 
     /* ── Solid panels ── */
@@ -165,8 +175,8 @@
     }
     .badge-navy {
       background: var(--navy);
-      color: #7ea8d8;
-      border-color: #1e3860;
+      color: var(--lavender);
+      border-color: var(--navy2);
     }
 
     /* ── Divider ── */
@@ -302,6 +312,23 @@
       content: ''; flex: 1; height: 1px; background: var(--border);
     }
 
+    /* ── Hero logo card ── */
+    .hero-logo-card {
+      background: var(--navy);
+      border: 1px solid var(--navy2);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+    }
+    .hero-logo-card img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+    }
+
     /* ── Bold stat ── */
     .stat-val {
       font-family: 'Barlow Condensed', sans-serif;
@@ -329,22 +356,22 @@
   <header role="banner">
     <nav class="site-nav fixed top-0 left-0 right-0 z-50" aria-label="Primary navigation">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
+        <div class="flex items-center justify-between h-20">
 
           <!-- Logo -->
           <a href="#hero" class="flex items-center gap-3" aria-label="MeToMe Electric PTY LTD">
-            <div class="w-9 h-9 overflow-hidden flex-shrink-0 border border-[#1e3860]">
+            <div class="w-12 h-12 overflow-hidden flex-shrink-0 border-2 border-[#1e3860]">
               <img
                 src="assets/images/1000265778.jpg"
                 alt="MeToMe Electric PTY LTD logo — electrical plug in a circular circuit track"
                 title="MeToMe Electric PTY LTD | Solar &amp; Electrical Installation | Kempton Park &amp; Pretoria"
                 class="w-full h-full object-cover"
-                width="36" height="36"
+                width="48" height="48"
               />
             </div>
             <div>
-              <span class="block text-white font-bold text-sm tracking-wide leading-none">METOME ELECTRIC</span>
-              <span class="block font-mono text-[9px] text-[#5A5A5A] tracking-widest mt-0.5">PTY LTD · KEMPTON PARK</span>
+              <span class="block text-white font-bold text-base tracking-wide leading-none">METOME ELECTRIC</span>
+              <span class="block font-mono text-[10px] text-[#5A5A5A] tracking-widest mt-0.5">PTY LTD · KEMPTON PARK</span>
             </div>
           </a>
 
@@ -375,7 +402,7 @@
   <!-- ══════════════════════════════════════════
        HERO
   ══════════════════════════════════════════ -->
-  <section id="hero" class="pt-16 bg-[#0C0C0C]" aria-labelledby="hero-h1">
+  <section id="hero" class="pt-20 bg-[#0C0C0C]" aria-labelledby="hero-h1">
 
     <!-- Orange accent stripe at top -->
     <div class="hero-stripe"></div>
@@ -449,6 +476,20 @@
 
         <!-- Right: KPI block + hero image stack -->
         <div class="flex flex-col gap-4">
+
+          <!-- Brand identity card -->
+          <div class="hero-logo-card">
+            <img
+              src="assets/images/1000265778.jpg"
+              alt="MeToMe Electric PTY LTD logo"
+              width="72" height="72"
+            />
+            <div>
+              <div class="font-condensed font-black text-white text-2xl uppercase tracking-wide leading-none">MeToMe Electric</div>
+              <div class="font-condensed font-bold text-base uppercase tracking-wide leading-none mt-1" style="color:var(--lavender)">PTY LTD</div>
+              <div class="font-mono text-[9px] tracking-widest uppercase mt-2" style="color:var(--steel)">Kempton Park · Gauteng · Est. 2018</div>
+            </div>
+          </div>
 
           <!-- Stats row -->
           <div class="grid grid-cols-4 border border-[#2E2E2E]">
